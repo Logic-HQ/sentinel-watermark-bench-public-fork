@@ -1,12 +1,6 @@
 # If you prefer the allow list template instead of the deny list, see community template:
 # https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
 #
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
 
 # Test binary, built with `go test -c`
 *.test
@@ -26,9 +20,59 @@ profile.cov
 go.work
 go.work.sum
 
-# env file
+# Environment variables & local secrets
 .env
+.env.local
 
-# Editor/IDE
-# .idea/
-# .vscode/
+# Editor & IDE & OS metadata 
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Compiled Go binaries and test executables for programs and plugins
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Go workspace and local coverage artifacts
+go.work
+go.work.sum
+coverage.txt
+coverage.html
+
+# Local RocksDB state & WAL directories created during worker/benchmark runs
+/tmp/
+/data/
+rocksdb-state/
+sentinel-rocksdb-*/
+*.sst
+*.ldb
+CURRENT
+IDENTITY
+LOCK
+MANIFEST-*
+OPTIONS-*
+
+# Raw binary pprof profiles (keep rendered SVGs in bench/results/)
+*.prof
+*.pprof
+!bench/results/pprof_heap.svg
+
+# Preserve verified benchmark logs and markdown summaries
+!bench/results/*.log
+!bench/results/benchmark_summary.txt
+
+# Proprietary SAP NetWeaver RFC SDK binaries & headers (never commit SAP C libraries)
+nwrfcsdk/
+libsapnwrfc*
+libsapucum*
+sapnwrfc.ini
+dev_rfc.trc
